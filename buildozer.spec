@@ -5,7 +5,7 @@ package.domain = org.test
 source.dir = .
 source.include_exts = py,wav
 version = 1.0
-requirements = python3,kivy==2.3.0,pyjnius
+requirements = python3==3.11.9,hostpython3==3.11.9,kivy==2.3.0,pyjnius
 orientation = portrait
 android.permissions = MODIFY_AUDIO_SETTINGS
 android.api = 33
