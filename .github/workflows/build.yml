@@ -27,7 +27,20 @@ jobs:
           pip install "cython==0.29.34" setuptools virtualenv buildozer
 
       - name: Build APK
-        run: buildozer android debug
+        id: apk
+        run: |
+          set +e
+          buildozer android debug > build.log 2>&1
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Show error
+        if: always()
+        run: tail -n 180 build.log
+
+      - name: Check build result
+        run: test "${{ steps.apk.outputs.code }}" = "0"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
